@@ -1,0 +1,161 @@
+---
+layout: notebook
+body_class: diary-post-page
+---
+
+<article class="diary-post-page">
+
+  <header class="diary-post-header">
+    <h1 class="diary-post-title">{{ page.title }}</h1>
+
+<div class="diary-post-meta">
+
+  <div class="diary-post-dates">
+    <time datetime="{{ page.date | date_to_xmlschema }}">
+      DATE: {{ page.date | date: "%Y.%m.%d" }}
+    </time>
+
+    {% if page.lastmod %}
+      <time datetime="{{ page.lastmod | date_to_xmlschema }}">
+        LASTMOD: {{ page.lastmod | date: "%Y.%m.%d" }}
+      </time>
+    {% endif %}
+  </div>
+
+  {% if page.categories.size > 0 %}
+    <div class="diary-post-categories">
+      {% for category in page.categories %}
+        <span>{{ category }}</span>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% if page.tags.size > 0 %}
+    <div class="diary-post-tags">
+      {% for tag in page.tags %}
+        <span>#{{ tag }}</span>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+</div>
+  </header>
+
+  <div class="diary-post-content">
+    {{ content }}
+  </div>
+  
+<!-- 
+  <nav class="diary-post-navigation" aria-label="Post navigation">
+    {% if page.previous %}
+      <a href="{{ page.previous.url | relative_url }}">
+        ← PREVIOUS
+      </a>
+    {% endif %}
+
+    {% if page.next %}
+      <a href="{{ page.next.url | relative_url }}">
+        NEXT →
+      </a>
+    {% endif %}
+  </nav>
+ -->
+  
+<a href="#" class="back-to-top">↑ BACK TO TOP</a>
+  
+  <footer class="diary-post-footer">
+    <div class="diary-post-footer-top">
+      <span></span>
+      <span></span>
+    </div>
+    <div class="diary-post-footer-bottom">
+      <span>© {{ site.time | date: "%Y" }} iolite</span>
+    </div>
+  </footer>
+
+</article>
+
+<!-- Toutube -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const content = document.querySelector(".diary-post-content");
+  if (!content) return;
+
+  const urlPattern = /^https?:\/\/(?:www\.)?youtube\.com\/watch\?v=([\w-]+)|^https?:\/\/youtu\.be\/([\w-]+)/;
+
+  content.querySelectorAll("p").forEach(function (paragraph) {
+    const url = paragraph.textContent.trim();
+    const match = url.match(urlPattern);
+
+    // URLだけが書かれた段落を対象にする
+    if (!match || paragraph.children.length > 0) return;
+
+    const videoId = match[1] || match[2];
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "youtube-container";
+
+    const iframe = document.createElement("iframe");
+    iframe.src = "https://www.youtube-nocookie.com/embed/" + videoId;
+    iframe.title = "YouTube video player";
+    iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    iframe.referrerPolicy = "strict-origin-when-cross-origin";
+    iframe.allowFullscreen = true;
+    iframe.loading = "lazy";
+
+    wrapper.appendChild(iframe);
+    paragraph.replaceWith(wrapper);
+  });
+});
+</script>
+
+<!-- Map -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  document.querySelectorAll(".osm-map").forEach(function (element) {
+
+    const points = JSON.parse(element.dataset.points);
+
+    if (!points || points.length === 0) return;
+
+    const map = L.map(element);
+
+    // OpenStreetMapの地図を表示
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    }).addTo(map);
+
+    // ピンを追加
+    const markers = [];
+
+    points.forEach(function (point) {
+      const marker = L.marker([point.lat, point.lng]).addTo(map);
+
+      if (point.name) {
+        marker.bindPopup(
+          document.createTextNode(point.name)
+        );
+      }
+
+      markers.push(marker);
+    });
+
+    // 複数ピンが全部見える範囲に調整
+    if (markers.length === 1) {
+      map.setView(
+        [points[0].lat, points[0].lng],
+        15
+      );
+    } else {
+      const bounds = L.featureGroup(markers).getBounds();
+      map.fitBounds(bounds, { padding: [30, 30] });
+    }
+
+  });
+
+});
+</script>

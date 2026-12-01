@@ -1,0 +1,138 @@
+<!-- LEFT PAGE -->
+<section class="page page-left">
+
+  <div class="page-kicker">
+    <span></span>
+    <span class="page-number"></span>
+  </div>
+
+  <div class="random-photo-area">
+    <div class="random-photo">
+      <img id="random-feature-image" src="" alt="A little moment" class="random-photo-image">
+    </div>
+    <h1 class="site-logo">
+      <a href="{{ '/' | relative_url }}">iolite.</a>
+    </h1>
+  </div>
+
+  <div class="left-bottom">
+
+    <!-- DIARY ONLY -->
+    {% if page.url contains '/diary/' %}
+    <nav class="left-nav left-panel">
+      <div class="left-nav-heading">
+        <div class="left-nav-icon">⋆˙⟡</div>
+        <h2 class="left-nav-title">ARCHIVES</h2>
+        <span class="left-nav-subtitle"></span>
+      </div>
+      <ul>
+        <li><a href="{{ '/diary/2026/' | relative_url }}">2026</a></li>
+        <li><a href="{{ '/diary/2025/' | relative_url }}">2025</a></li>
+      </ul>
+    </nav>
+    {% endif %}
+
+    <!-- STANLOG ONLY -->
+    {% if page.url contains '/stanlog/' %}
+    <nav class="left-nav left-panel">
+      <div class="left-nav-heading">
+        <div class="left-nav-icon">⋆˙⟡</div>
+        <h2 class="left-nav-title">ARCHIVES</h2>
+        <span class="left-nav-subtitle"></span>
+      </div>
+      <ul>
+        <li><a href="{{ '/stanlog/2026/' | relative_url }}">2026</a></li>
+        <li><a href="{{ '/stanlog/2025/' | relative_url }}">2025</a></li>
+      </ul>
+    </nav>
+    <nav class="left-nav left-panel">
+      <div class="left-nav-heading">
+        <div class="left-nav-icon">⋆˙⟡</div>
+        <h2 class="left-nav-title">TAGS</h2>
+        <span class="left-nav-subtitle"></span>
+      </div>
+      <ul>
+        <li><a href="{{ '/stanlog/shinee/' | relative_url }}">#SHINee</a></li>
+        <li><a href="{{ '/stanlog/txt/' | relative_url }}">#TXT</a></li>
+      </ul>
+    </nav>
+    {% endif %}
+
+    <!-- TRAVELOG ONLY -->
+    {% if page.url contains '/travelog/' %}
+    <nav class="left-nav left-panel">
+      <div class="left-nav-heading">
+        <span class="left-nav-icon">⋆˙⟡</span>
+        <h2 class="left-nav-title">ARCHIVES</h2>
+        <span class="left-nav-subtitle"></span>
+      </div>
+      <ul>
+        <li><a href="{{ '/travelog/2023/' | relative_url }}">2023</a></li>
+        <li><a href="{{ '/travelog/2018/' | relative_url }}">2018</a></li>
+      </ul>
+    </nav>
+    {% endif %}
+
+<!-- INDEX ONLY -->
+{% if page.url == '/' %}
+<section class="updates left-panel">
+  <div class="updates-heading">
+    <span class="updates-icon">⋆˙⟡</span>
+    <h2 class="updates-title">UPDATES</h2>
+    <span class="updates-subtitle">更新履歴</span>
+  </div>
+
+  <ul class="update-list">
+    {% for update in site.data.updates limit:5 %}
+      <li>
+        <time>{{ update.date }}</time>
+        <span>{{ update.text }}</span>
+      </li>
+    {% endfor %}
+  </ul>
+</section>
+
+      <!-- Spotify playlist -->
+      <section class="playlist">
+        <div class="playlist-heading">
+          <span class="playlist-icon">♫</span>
+          <h2 class="playlist-title">Play list</h2>
+          <span class="playlist-subtitle"></span>
+        </div>
+        <div class="spotify-frame">
+          <iframe
+            data-testid="embed-iframe"
+            style="border-radius:12px"
+            src="https://open.spotify.com/embed/playlist/1ISYOmMR2i22uJVlNA6nmj?utm_source=generator&si=cfb2c596911f41c0"
+            width="100%"
+            height="160"
+            frameBorder="0"
+            allowfullscreen=""
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy">
+          </iframe>
+        </div>
+      </section>
+{% endif %}
+  </div>
+
+  <div class="left-footer">
+    {% if page.url == '/' %}<span class="page-number">❤00</span>{% endif %}
+    {% if page.url contains '/diary/' %}<span class="page-number">❤01</span>{% endif %}
+    {% if page.url contains '/stanlog/' %}<span class="page-number">❤02</span>{% endif %}
+    {% if page.url contains '/travelog/' %}<span class="page-number">❤03</span>{% endif %}
+    <span></span>
+  </div>
+
+</section>
+
+<!-- Random photo -->
+<script>
+  const randomImages = [
+    "{{ '/assets/images/random/photo01.jpg' | relative_url }}",
+    "{{ '/assets/images/random/photo02.jpg' | relative_url }}",
+    "{{ '/assets/images/random/photo03.jpg' | relative_url }}"
+  ];
+  const randomIndex = Math.floor(Math.random() * randomImages.length);
+  document.getElementById("random-feature-image").src = randomImages[randomIndex];
+</script>

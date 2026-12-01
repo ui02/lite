@@ -1,0 +1,166 @@
+---
+layout: notebook
+---
+
+  {% assign tumblr = site.data.tumblr %}
+
+
+        <div class="right-topline">
+          <time class="date-label" id="today-date"></time>
+          <!-- <span class="weather-label">☀ A GOOD DAY TO BE HERE</span> -->
+        </div>
+
+<!-- Tumblr: latest 5 posts + each post image -->
+<section class="tumblr-section">
+  <div class="section-heading">
+    <span class="heading-mark">
+      <img src="{{ '/assets/images/icon-cat.png' | relative_url }}" alt="">
+    </span>
+    <h2>little thoughts</h2>
+    <span class="heading-rule"></span>
+  </div>
+
+  <!-- 本文 -->
+  <div class="tumblr-posts">
+    {% for post in tumblr.posts limit: 5 %}
+      <article class="tumblr-post">
+        <a class="tumblr-post-date"
+           href="{{ post.url }}"
+           target="_blank"
+           rel="noopener noreferrer">{{ post.date }}</a>
+        <div class="tumblr-post-text">{{ post.text | escape }}</div>
+      </article>
+    {% endfor %}
+  </div>
+
+  <!-- 画像 -->
+  <div class="tumblr-bottom-row">
+
+    <div class="tumblr-post-images">
+      {% for post in tumblr.posts limit: 5 %}
+        {% if post.image_url %}
+          <a class="tumblr-post-image"
+             href="{{ post.url }}"
+             target="_blank"
+             rel="noopener noreferrer">
+            <img src="{{ post.image_url }}" alt="" loading="lazy">
+          </a>
+        {% endif %}
+      {% endfor %}
+    </div>
+    
+  </div>
+</section>
+
+
+<!-- Left column: memo + camera -->
+<div class="left-feature-column">
+
+  <!-- memo + decoration -->
+  <div class="memo-wrap2">
+    <section class="memo">
+      <span class="memo-tape memo-tape-left"></span>
+      <span class="memo-tape memo-tape-right"></span>
+
+      <div class="memo-content">
+        <h2>I'm working on...</h2>
+        <ul>
+          <li>・ちまちまサイトづくり</li>
+          <li>・「Timberborn」プレイ中</li>
+        </ul>
+      </div>
+
+      <span class="memo-flower"></span>
+    </section>
+
+    <img class="memo-decoration"
+         src="{{ '/assets/images/memo.png' | relative_url }}"
+         alt="">
+  </div>
+
+  <!-- Camera: PHOTO GALLERY link
+  <section class="camera-area">
+    <a class="camera-object"
+       href="https://yurilom.tumblr.com/"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="view（PHOTO GALLERY）">
+      <img class="camera-screen"
+           src="{{ '/assets/images/camera-photo.jpg' | relative_url }}"
+           alt="">
+      <img class="camera-frame"
+           src="{{ '/assets/images/camera-frame.png' | relative_url }}"
+           alt="">
+    </a>
+  </section>
+   -->
+
+</div>
+
+<!-- Right column: GAME screenshots link -->
+<section class="game-area">
+  <a class="game-object"
+     href="https://ylpyz.tumblr.com/"
+     target="_blank"
+     rel="noopener noreferrer"
+     aria-label="PYZ（ゲームスクショ置き場）">
+    <img class="game-screen"
+         src="{{ '/assets/images/game-photo.jpg' | relative_url }}"
+         alt="">
+    <img class="game-frame"
+         src="{{ '/assets/images/game-frame.png' | relative_url }}"
+         alt="">
+  </a>
+</section>
+
+        <!-- Banner links
+        <nav class="banner-links" aria-label="Banner links">
+          <a href="{{ '/planner/diary/' | relative_url }}">banner</a>
+          <a href="{{ '/planner/favorites/' | relative_url }}">banner</a>
+          <a href="{{ '/planner/gallery/' | relative_url }}">banner</a>
+        </nav>
+         -->
+
+        <div class="right-footer">
+          <span></span>
+          <!-- <span> 02 / 02</span> -->
+        </div>
+
+        <!-- Decorative stickers
+        <span class="scrap-sticker sticker-heart">♥</span>
+        <span class="scrap-sticker sticker-flower">✿</span> -->
+
+
+    <!-- ORIGINAL INDEX TABS -->
+    <nav class="index-tabs" aria-label="Notebook index">
+      <a class="index-tab tab-diary" href="{{ '/' | relative_url }}">
+        HOME <span>00</span>
+      </a>
+      <a class="index-tab tab-diary" href="{{ '/diary/' | relative_url }}">
+        DIARY <span>01</span>
+      </a>
+    <!-- 
+      <a class="index-tab tab-faves" href="{{ '/planner/favorites/' | relative_url }}">
+        FAVES <span>02</span>
+      </a>
+      <a class="index-tab tab-gallery" href="{{ '/planner/gallery/' | relative_url }}">
+        GALLERY <span>03</span>
+      </a>
+      <a class="index-tab tab-about" href="{{ '/planner/about/' | relative_url }}">
+        ABOUT <span>04</span>
+      </a>
+     -->
+    </nav>
+
+
+
+  <!-- Today's date -->
+  <script>
+    const today = new Intl.DateTimeFormat("en-US", {
+      timeZone: "Asia/Tokyo",
+      weekday: "long",
+      month: "long",
+      day: "2-digit"
+    }).format(new Date());
+    document.getElementById("today-date").textContent = today.toUpperCase();
+  </script>

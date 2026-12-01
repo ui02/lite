@@ -1,0 +1,25 @@
+# =========================================================
+# IOLITE
+# =========================================================
+
+title: IOLITE
+description: My personal website
+url: "https://ui02.github.io"
+baseurl: "/lite"
+markdown: kramdown
+timezone: Asia/Tokyo
+permalink: /:categories/:year/:month/:day/:title/
+
+collections:
+  diary:
+    output: true
+    permalink: /diary/:name/
+  stanlog:
+    output: true
+    permalink: /stanlog/:name/
+  travelog:
+    output: true
+    permalink: /travelog/:name/
+  murmur:
+    output: true
+    permalink: /murmur/:name/
