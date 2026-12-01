@@ -399,37 +399,6 @@
   pointer-events: none;
 }
 
-
-/* =========================================================
-   14. 右ページ：ステッカー装飾
-   ========================================================= */
-
-.scrap-sticker {
-  position: absolute;
-  z-index: 4;
-  object-fit: contain;
-  pointer-events: none;
-}
-
-.sticker-heart {
-  top: 52%;
-  left: 43%;
-  width: 30px;
-}
-
-.sticker-star {
-  top: 9%;
-  right: 5%;
-  width: 62px;
-}
-
-.sticker-flower {
-  top: 46%;
-  left: 49%;
-  width: 38px;
-}
-
-
 /* =========================================================
    15. INDEXタブ
    ========================================================= */
