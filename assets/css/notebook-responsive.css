@@ -1,0 +1,309 @@
+/* =========================================================
+   16. 画面が低い場合（PC）
+   ========================================================= */
+
+@media (max-height: 650px) and (min-width: 761px) {
+
+  body.notebook-page {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .notebook-wrap {
+    height: calc(100vh - 24px);
+    min-height: 0;
+  }
+
+  .page {
+    padding-top: 17px;
+    padding-bottom: 14px;
+  }
+
+  .page-left {
+    gap: 3px;
+  }
+
+  .page-right {
+    gap: 5px;
+    padding-top: 19px;
+    padding-bottom: 55px;
+  }
+
+  .updates {
+    min-height: 118px;
+    padding-top: 10px;
+  }
+
+  .update-list li {
+    padding: 4px 0;
+  }
+
+}
+
+
+/* =========================================================
+   17. スマホ表示
+   ========================================================= */
+
+@media (max-width: 760px) {
+
+  /* ---------------------------------
+     ページ全体・背景
+  --------------------------------- */
+
+  body.notebook-page {
+    display: block;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+
+    background-color: #eeeeec;
+    background-image: url("../images/sozai/paper-texture.png");
+    background-repeat: repeat-y;
+    background-position: center top;
+    background-size: auto;
+  }
+
+  body.sub-page .notebook {
+    background-image: url("../images/sozai/paper-texture.png");
+  }
+
+  /* ---------------------------------
+     ノート本体
+  --------------------------------- */
+
+  .notebook-wrap {
+    width: 100%;
+    height: auto;
+    min-height: 100vh;
+    margin: 0;
+    zoom: 1;
+  }
+
+  .notebook {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+
+    width: 100%;
+    height: auto;
+    min-height: 0;
+
+    background: none;
+    overflow: visible;
+  }
+
+  .page {
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    min-height: 0;
+    padding: 5px 20px;
+  }
+
+
+  /* ---------------------------------
+     左ページ
+  --------------------------------- */
+
+  .page-left {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    border-right: 0;
+    border-bottom: 0px solid var(--theme-line);
+  }
+
+  .page-left::after {
+    display: none;
+  }
+
+  .updates {
+    flex-basis: auto;
+    min-height: 165px;
+    margin-top: 20px;
+  }
+
+  .left-bottom {
+    grid-row: auto;
+    min-height: auto;
+    overflow: visible;
+    padding-right: 0;
+    flex: 0 0 auto;
+  }
+
+  .left-footer {
+    grid-row: auto;
+  }
+
+  .tumblr-section {
+    grid-column: 1;
+    grid-row: 2;
+    margin-top: 10px;
+  }
+
+  /* ※不要かも */
+  .tumblr-bottom-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+
+  /* ---------------------------------
+     右ページ
+  --------------------------------- */
+
+  .page-right {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    gap: 5px;
+    min-height: 0;
+    padding: 5px 20px 5px;
+  }
+
+  .right-topline {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .right-footer {
+    right: 20px;
+    bottom: 18px;
+    left: 20px;
+  }
+
+  /* MEMO */
+  .left-feature-column {
+    gap: 5px;
+    padding: 10px 20px;
+  }
+
+  /* ---------------------------------
+     スマホ用固定ヘッダー
+  --------------------------------- */
+
+  .mobile-header {
+    display: block;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    width: 100%;
+    background-color: transparent;
+  }
+
+  .mobile-header-art {
+    position: relative;
+    width: 100%;
+  }
+
+  .mobile-header-art img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .mobile-site-title {
+    position: absolute;
+    top: 5%;
+    left: 11%;
+    margin: 20px;
+    color: #0754c8;
+    font-family: var(--font-logo);
+    font-size: clamp(36px, 10vw, 58px);
+    line-height: 1;
+    font-weight: normal;
+  }
+
+
+  /* ---------------------------------
+     ナビゲーションタブ
+  --------------------------------- */
+
+  .index-tabs {
+    position: static;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+
+    gap: 6px;
+    width: 100%;
+    margin-top: 12px;
+  }
+
+  .index-tab {
+    display: flex;
+    flex: 1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+
+    width: auto;
+    height: 42px;
+    margin: 0;
+    padding: 4px;
+
+    writing-mode: horizontal-tb;
+    border: 1px solid var(--tab-line);
+    border-radius: 5px;
+
+    font-weight: 600;
+    font-size: 10px;
+  }
+
+  .index-tab:hover {
+    width: auto;
+    transform: translateY(-2px);
+  }
+
+  /* ヘッダー内のタブ */
+  .mobile-header .index-tabs {
+    gap: 8px;
+    margin-top: 0;
+    padding: 10px 12px 14px;
+  }
+
+  .mobile-header .index-tab {
+    height: auto;
+    min-width: 0;
+    padding: 3px 3px;
+    text-align: center;
+  }
+
+
+  /* ---------------------------------
+     スマイリー
+  --------------------------------- */
+
+  .mobile-smiley {
+    display: flex;
+    justify-content: flex-end;
+
+    width: 100%;
+    margin: 12px 0 20px;
+  }
+
+  .mobile-smiley img {
+    display: block;
+    width: clamp(130px, 42vw, 190px);
+    height: auto;
+  }
+
+}
+
+
+/* =========================================================
+   18. アニメーションを減らす設定
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+
+}

@@ -1,0 +1,322 @@
+/* =========================================================
+   右ページ：Tumblr FEED
+   ========================================================= */
+
+.tumblr-section {
+    position: relative;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    min-width: 0;
+    padding: 10px;
+    margin: 130px 10px 0px;
+}
+
+.tumblr-section .section-heading {
+    margin-bottom: 9px;
+}
+
+.tumblr-section .heading-mark img {
+    display: block;
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+}
+
+/* Tumblr投稿一覧 */
+.tumblr-posts {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    width: 100%;
+}
+
+.tumblr-post {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+}
+
+.tumblr-post+.tumblr-post {
+    margin-top: 7px;
+    padding-top: 0;
+    border-top: 0px dashed var(--theme-line);
+}
+
+.tumblr-post-date {
+    flex: 0 0 70px;
+    margin-top: 0;
+    color: var(--date-accent);
+    font: 600 13px var(--font-body);
+    letter-spacing: .08em;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.tumblr-post-date:hover {
+    color: var(--pale);
+    text-decoration: underline;
+}
+
+.tumblr-post-texts {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.tumblr-post-text {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: var(--theme-blue);
+    font: 14px/1.6 var(--font-body);
+    overflow-wrap: normal;
+}
+
+
+/* =========================================================
+   右ページ：Tumblr画像
+   ========================================================= */
+
+.tumblr-bottom-row {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+}
+
+.tumblr-post-images {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-auto-flow: row;
+    width: 100%;
+    gap: 5px;
+}
+
+.tumblr-post-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-radius: 10px;
+    background: var(--pale);
+}
+
+.tumblr-post-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+    transition: transform .25s ease;
+    object-position: center;
+}
+
+.tumblr-post-image:hover img {
+    transform: scale(1.05);
+}
+
+
+/* =========================================================
+   右ページ：メモ
+   ========================================================= */
+
+.left-feature-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    grid-column: 1;
+    grid-row: 3;
+    min-width: 0;
+    min-height: 0;
+    padding: 30px 100px 50px 20px;
+}
+
+/* 画像とメモをまとめる親要素 */
+.memo-wrap2 {
+    position: relative;
+    z-index: 2;
+    max-width: 600px;
+    min-width: 0;
+    margin: 0 auto;
+}
+
+/* メモ */
+.memo {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    box-sizing: border-box;
+    min-width: 0;
+    margin: 0;
+    padding: 15px;
+    transform: rotate(2deg);
+    transform-origin: center top;
+}
+
+/* メモの上に重ねる画像 */
+.memo-decoration {
+    position: absolute;
+    z-index: 20;
+    top: -70px;
+    right: -100px;
+    width: 240px;
+    height: auto;
+    pointer-events: none;
+}
+
+/* メモの見出し */
+.memo h2 {
+    margin-bottom: 10px;
+    margin: 0;
+    color: var(--theme-blue);
+    font-family: var(--font-heading);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-decoration: underline;
+    text-decoration-style: wavy;
+}
+
+/* メモのリスト */
+.memo ul {
+    margin: 0;
+    padding: 0 0 0 4px;
+    list-style: none;
+}
+
+.memo li {
+    margin: 6px 0;
+    color: var(--theme-blue);
+    font: 13px/1.6 var(--font-body);
+}
+
+/* カメラ */
+.camera-area {
+    position: relative;
+    width: 90%;
+    max-width: 300px;
+    min-width: 0;
+    min-height: 180px;
+    margin: 0 30px 0 0;
+}
+
+.camera-object {
+    position: absolute;
+    display: block;
+    right: 0;
+    bottom: 8px;
+    left: 0;
+    aspect-ratio: 1.55 / 1;
+}
+
+.camera-screen {
+    position: absolute;
+    z-index: 1;
+    top: 28%;
+    left: 15%;
+    width: 60%;
+    height: 60%;
+    object-fit: cover;
+}
+
+.camera-frame {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   右ページ：ゲーム機（右列）
+   ========================================================= */
+
+.game-area {
+    position: relative;
+    z-index: 20;
+    grid-column: 2;
+    grid-row: 3 / 5;
+    align-self: end;
+    justify-self: end;
+    width: min(120%, 294px);
+    height: 384px;
+    margin: 0 -42px -80px 0;
+    pointer-events: auto;
+}
+
+.game-object {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform: rotate(9deg);
+}
+
+.game-screen {
+    position: absolute;
+    z-index: 1;
+    top: 10%;
+    left: 19%;
+    width: 62%;
+    height: 48%;
+    object-fit: cover;
+}
+
+.game-frame {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   右ページ：バナーリンク
+   ========================================================= */
+
+.banner-links {
+    display: flex;
+    grid-column: 1;
+    grid-row: 4;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    align-self: end;
+    gap: 10px;
+    min-width: 0;
+    margin-bottom: 5px;
+    padding: 8px 0 0;
+}
+
+.banner-links a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 72px;
+    padding: 3px 13px;
+    border-radius: 20px;
+    background: linear-gradient(135deg,
+            var(--banner-gradient-start),
+            var(--banner-gradient-end));
+    color: var(--banner-text);
+    font: 12px var(--font-body);
+    text-decoration: none;
+    box-shadow: 0 2px 3px var(--banner-shadow);
+}
+
+.banner-links a:hover {
+    color: var(--banner-text);
+    text-decoration: none;
+    transform: translateY(-2px);
+}
+

@@ -1,0 +1,12 @@
+/* =========================================================
+   SHARED PANELS
+   Update history (.left-panel), Tumblr feed, and memo
+   Common paper, border, and tape treatment lives here.
+   ========================================================= */
+
+.left-panel,
+.tumblr-section,
+.memo {
+  border: 0px solid var(--theme-line);
+  background: transparent;
+}

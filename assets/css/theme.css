@@ -1,0 +1,86 @@
+/* =========================================================
+   SITE THEME
+   Adjust the palette here to recolor the whole notebook.
+   ========================================================= */
+
+:root {
+  /* Surfaces */
+  --white: #ffffff;
+  --paper: var(--white);
+  --light-blue: #e6f8ff;
+  --light-blue-gray: #e7f2f5;
+  --pale-blue: #eaf7fb;
+  --soft-blue: #d7eaf0;
+  --soft-cyan: #d9f0f7;
+  --light-cyan: #c5e7f1;
+  --baby-blue: #bbe2f1;
+  --blue-gray: #dceef4;
+  --pale-blue-gray: #dcecf1;
+  --memo-bg: rgba(245, 251, 253, .82);
+  --panel-wash: rgba(255, 255, 255, .75);
+
+  /* Text */
+  --ink: #526a73;
+  --muted: #91aab2;
+  --subtitle: #9cb7c0;
+  --blue-gray-text: #667f88;
+  --blue-gray-text-light: #647b83;
+  --blue-gray-text-dark: #526d78;
+  --banner-text: #315e6d;
+
+  /* Main blue palette */
+  --theme-blue: #054dcb;
+  --deep-blue: #5b9eb8;
+  --ink-blue: #397b96;
+  --dark-blue: #477e91;
+  --main: var(--deep-blue);
+  --dark: var(--ink-blue);
+  --pale: var(--pale-blue);
+  --light: var(--baby-blue);
+
+  /* Details and interactive states */
+  --theme-color: #83bfd2;        /* heading marks and shared icons */
+  --theme-color-sub: #83dce9;    /* secondary accent */
+  --date-accent: #65a4b9;
+  --heading-icon: #78b9cd;
+  --update-icon: #8cc6d7;
+  --weather-label: #80b7c9;
+  --logo-color: #82e3f3;
+  --logo-hover: #82dce9;
+  --nav-hover: #82cddd;
+  --memo-flower: #8eaefa;
+  --banner-gradient-start: #c6f5fc;
+  --banner-gradient-end: #83dce9;
+  --maskingtape: rgba(187, 226, 241, .72);
+
+  /* Lines */
+  --line: var(--blue-gray);
+  --line-dark: #a9cbd8;
+  --line-light: #edf6f9;
+  --theme-line: rgba(91, 158, 184, .28);
+  --notebook-outline: var(--line);
+  --tab-line: var(--notebook-outline);
+  --notebook-line: rgba(187, 226, 241, .20);
+
+  /* Shadows and translucent details */
+  --shadow-dark: rgba(67, 119, 139, .16);
+  --shadow: rgba(67, 119, 139, .08);
+  --shadow-light: rgba(67, 119, 139, .08);
+  --tab-shadow: rgba(67, 119, 139, .09);
+  --photo-shadow: rgba(67, 119, 139, .12);
+  --banner-shadow: rgba(70, 130, 150, .20);
+  --page-edge: rgba(76, 126, 146, .12);
+  --white-wash: rgba(255, 255, 255, .72);
+  --lightbox-backdrop: rgba(20, 20, 24, .94);
+  --lightbox-control: rgba(255, 255, 255, .12);
+
+  /* Type roles (font files are loaded by the site head include) */
+  --font-body: "Zen Maru Gothic", sans-serif;
+  --font-heading: "Pecita", serif;
+  --font-logo: "Holiday", cursive;
+
+  /* Murmur page uses the same blue-gray palette */
+  --murmur-accent: var(--date-accent);
+  --murmur-line: var(--pale-blue-gray);
+  --murmur-ink: var(--blue-gray-text-light);
+}

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | default: "iolite." }}</title>
+
+  {% include notebook/fonts.html %}
+
+  <link rel="stylesheet" href="{{ '/assets/css/notebook.css' | relative_url }}">
+</head>
+
+<body
+  class="notebook-page{% if page.url == '/' %} index-page{% else %} sub-page{% endif %}{% if page.layout == 'diary-post' %} diary-post-page{% endif %}{% if page.body_class %} {{ page.body_class }}{% endif %}">
+
+  <main class="notebook-wrap">
+
+    {% assign active_tab = '' %}
+    {% if page.url == '/' %}
+    {% assign active_tab = 'index' %}
+    {% elsif page.url contains '/diary/' %}
+    {% assign active_tab = 'diary' %}
+    {% elsif page.url contains '/stanlog/' %}
+    {% assign active_tab = 'stanlog' %}
+    {% elsif page.url contains '/travelog/' %}
+    {% assign active_tab = 'travelog' %}
+    {% endif %}
+
+    <!-- PC用ナビゲーション -->
+    <div class="pc-only">
+      {% include notebook/tabs.html active=active_tab %}
+    </div>
+
+    <!-- スマホ用固定ヘッダー -->
+    <header class="mobile-header mobile-only">
+
+      <div class="mobile-header-art">
+        <img src="{{ '/assets/images/sozai/header-paper.png' | relative_url }}" alt="">
+        <h1 class="mobile-site-title">iolite.</h1>
+      </div>
+
+      {% include notebook/tabs.html active=active_tab %}
+
+    </header>
+
+    <div class="notebook" aria-label="My little notebook">
+
+      {% if page.url == '/' %}
+      {% include notebook/left-index.html %}
+      {% elsif page.url contains '/diary/' %}
+      {% include notebook/left-diary.html %}
+      {% elsif page.url contains '/stanlog/' %}
+      {% include notebook/left-stanlog.html %}
+      {% elsif page.url contains '/travelog/' %}
+      {% include notebook/left-travelog.html %}
+      {% else %}
+      {% include notebook/left-page.html %}
+      {% endif %}
+
+      <section class="page page-right">
+
+        {% if page.url == '/' %}
+        {% include notebook/right-index.html %}
+        {% elsif page.url == '/diary/' %}
+        {% include notebook/right-diary.html %}
+        {% elsif page.url == '/stanlog/' %}
+        {% include notebook/right-stanlog.html %}
+        {% elsif page.url == '/travelog/' %}
+        {% include notebook/right-travelog.html %}
+        {% else %}
+        {{ content }}
+        {% endif %}
+
+      </section>
+
+    </div>
+
+    <!-- スマホ用スマイリー -->
+    <div class="mobile-smiley mobile-only">
+      <img src="{{ '/assets/images/sozai/smiley.png' | relative_url }}" alt="">
+    </div>
+
+    <!-- ライトボックス -->
+    <dialog id="image-lightbox" class="image-lightbox">
+      <button type="button" id="lightbox-close" class="lightbox-close" aria-label="閉じる">×</button>
+      <button type="button" id="lightbox-prev" class="lightbox-nav lightbox-prev" aria-label="前の画像">‹</button>
+      <img id="lightbox-image" src="" alt="">
+      <button type="button" id="lightbox-next" class="lightbox-nav lightbox-next" aria-label="次の画像">›</button>
+      <div id="lightbox-counter" class="lightbox-counter"></div>
+    </dialog>
+
+  </main>
+
+  <script src="{{ '/assets/js/image-lightbox.js' | relative_url }}"></script>
+</body>
+
+</html>

@@ -1,0 +1,51 @@
+<section class="page page-left">
+
+    <div class="page-kicker">
+        <span></span>
+        <div class="mobile-only"><span class="page-number"></span></div>
+    </div>
+
+    <div class="random-photo-area">
+        <div class="random-photo">
+            <img id="random-feature-image" src="" alt="A little moment" class="random-photo-image">
+        </div>
+    </div>
+
+    <div class="left-bottom">
+
+        <section class="updates left-panel">
+            <div class="updates-heading">
+                <span class="updates-icon">⋆˙⟡</span>
+                <h2 class="updates-title">UPDATES</h2>
+                <span class="updates-subtitle"></span>
+            </div>
+
+            <ul class="update-list">
+                {% for update in site.data.updates limit:5 %}
+                <li>
+                    <time>{{ update.date }}</time>
+                    <span>{{ update.text }}</span>
+                </li>
+                {% endfor %}
+            </ul>
+        </section>
+
+    </div>
+
+    <div class="left-footer">
+        <div class="pc-only"><span class="page-number"></span></div>
+        <span></span>
+    </div>
+
+</section>
+
+<!-- Random photo -->
+<script>
+    const randomImages = [
+        "{{ '/assets/images/random/photo01.jpg' | relative_url }}",
+        "{{ '/assets/images/random/photo02.jpg' | relative_url }}",
+        "{{ '/assets/images/random/photo03.jpg' | relative_url }}"
+    ];
+    const randomIndex = Math.floor(Math.random() * randomImages.length);
+    document.getElementById("random-feature-image").src = randomImages[randomIndex];
+</script>

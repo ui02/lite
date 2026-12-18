@@ -1,0 +1,72 @@
+/* =========================================================
+   右ページ全体・グリッド配置
+   ========================================================= */
+
+.page-right {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0fr);
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  gap: 12px 20px;
+  padding-left: 50px;
+  padding-right: 100px;
+  min-height: 0;
+  z-index: 1;
+}
+
+.right-footer {
+  position: absolute;
+  right: 34px;
+  bottom: 21px;
+  left: 37px;
+  grid-column: 1 / -1;
+  grid-row: 4;
+  align-self: end;
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   INDEXタブ
+   ========================================================= */
+
+.index-tab {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 120px;
+  margin: 15px 10px;
+  padding: 6px 5px;
+  color: var(--main);
+  text-decoration: none;
+  writing-mode: vertical-rl;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  transition: all 0.3s ease; 
+  background: transparent;
+}
+
+.index-tab.active {
+  background: var(--paper);
+}
+
+.index-tab:hover {
+  color: #fff !important;
+  background-color: var(--theme-blue);
+  text-decoration: none !important;
+}
+
+.index-tab span {
+  font-size: 8px;
+  opacity: .7;
+}
+.index-tabs {
+  position: absolute;
+  top: 70px;
+  right: 60px;
+  display: flex;
+  flex-direction: column;
+  width: 40px;
+  z-index: 2;
+}

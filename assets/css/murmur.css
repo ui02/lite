@@ -1,0 +1,144 @@
+/* =========================================================
+   MURMUR / Timeline
+   ========================================================= */
+
+/* 月見出し */
+
+.murmur-page .murmur-month-heading {
+  margin: 24px 0 18px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--murmur-line);
+  color: var(--murmur-accent);
+  font: 700 20px var(--font-body);
+}
+
+/* タイムライン */
+
+.murmur-page .murmur-timeline {
+  position: relative;
+  margin: 0 0 28px;
+  padding-left: 20px;
+  border-left: 1px solid var(--murmur-line);
+}
+
+.murmur-page .murmur-item {
+  position: relative;
+  margin: 0 0 28px;
+  min-width: 0;
+}
+
+.murmur-page .murmur-item::before {
+  content: "";
+  position: absolute;
+  left: -25px;
+  top: 6px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--murmur-accent);
+}
+
+/* 日付・本文 */
+
+.murmur-page .murmur-date {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--murmur-accent);
+  font: 700 13px var(--font-body);
+  letter-spacing: .06em;
+}
+
+.murmur-page .murmur-content {
+  min-width: 0;
+  color: var(--murmur-ink);
+  font: 14px/1.8 var(--font-body);
+  overflow-wrap: anywhere;
+}
+
+.murmur-page .murmur-text {
+  margin: 0 0 10px;
+}
+
+/* 画像ギャラリー */
+
+.murmur-page .murmur-gallery {
+  display: grid;
+  grid-template-columns: repeat(var(--image-count), minmax(0, 1fr));
+  gap: 4px;
+  width: 100%;
+  margin: 10px 0 0;
+}
+
+.murmur-page .murmur-gallery a {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.murmur-page .murmur-gallery img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+/* 動画 */
+
+.murmur-page .murmur-videos {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.murmur-page .murmur-video {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.murmur-page .murmur-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.murmur-page .murmur-youtube {
+  aspect-ratio: 16 / 9;
+}
+
+.murmur-page .murmur-youtube iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Xのポスト */
+
+.murmur-page .murmur-embeds {
+  margin-top: 12px;
+  min-width: 0;
+}
+
+.murmur-page .murmur-embeds blockquote {
+  margin: 0 0 12px !important;
+}
+
+/* ハッシュタグ */
+
+.murmur-page .murmur-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.murmur-page .murmur-tag {
+  color: var(--murmur-accent);
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.murmur-page .murmur-tag:hover {
+  text-decoration: underline;
+}

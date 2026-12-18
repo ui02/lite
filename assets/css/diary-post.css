@@ -1,0 +1,572 @@
+/* =========================================================
+   DIARY POST
+   ========================================================= */
+
+@import url("https://unpkg.com/leaflet@1.9.4/dist/leaflet.css");
+
+/* =========================================================
+   1. 基本設定
+   ========================================================= */
+
+body.diary-post-page .diary-post-page {
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+/* 見出し装飾 */
+.diary-post-content h2 {
+  display: inline;
+  background: linear-gradient(transparent 55%,
+      var(--light) 55%);
+  padding: 0 4px;
+  margin-top: 2.5em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.diary-post-content h3 {
+  border-left: 3px solid var(--theme-color);
+  padding-left: 10px;
+}
+
+/* 引用 */
+.diary-post-content blockquote {
+  margin: 1.5em 0;
+  padding: 14px 18px;
+  background: var(--pale);
+  border-left: 3px solid var(--theme-color);
+  border-radius: 3px;
+  color: var(--ink);
+  font-size: 0.95em;
+  line-height: 1.9;
+}
+
+.diary-post-content blockquote p {
+  margin: 0;
+}
+
+/* YouTube */
+.diary-post-content .youtube-container {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  aspect-ratio: 16 / 9;
+  margin: 1.5em auto;
+}
+
+.diary-post-content .youtube-container iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* MAP */
+.diary-post-content .osm-map {
+  width: 100%;
+  height: 400px;
+  margin: 1.5em auto;
+  border-radius: 6px;
+  z-index: 0;
+}
+
+@media (max-width: 600px) {
+  .diary-post-content .osm-map {
+    height: 320px;
+  }
+}
+
+/* 脚注 */
+.diary-post-content .footnotes {
+  margin-top: 3em;
+  padding-top: 1em;
+  border-top: 1px solid var(--light);
+  font-size: 0.85em;
+  color: var(--muted);
+}
+
+.diary-post-content sup {
+  font-size: 0.75em;
+}
+
+/* 脚注番号（本文側） */
+.diary-post-content .footnote {
+  text-decoration: none;
+}
+
+.diary-post-content .footnote::before {
+  content: "※";
+}
+
+/* 脚注リスト */
+.diary-post-content .footnotes ol {
+  list-style: none;
+  counter-reset: footnote;
+  padding-left: 0;
+}
+
+.diary-post-content .footnotes li {
+  counter-increment: footnote;
+}
+
+.diary-post-content .footnotes li::before {
+  content: "※" counter(footnote);
+}
+
+/* =========================================================
+   2. ARTICLE HEADER
+   ========================================================= */
+
+body.diary-post-page .diary-post-header {
+  margin-bottom: 28px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--theme-line);
+  text-align: center;
+}
+
+body.diary-post-page .diary-post-title {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  margin: 0 0 8px;
+  padding: 4px 18px;
+  box-sizing: border-box;
+
+  font-size: 1.6rem;
+  line-height: 1.5;
+
+  color: var(--theme-blue);
+  background: linear-gradient(transparent 60%, rgba(255, 165, 0, 0.7) 60%);
+}
+
+
+/* =========================================================
+   3. DATE / CATEGORY / TAG
+   ========================================================= */
+
+body.diary-post-page .diary-post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+
+body.diary-post-page .diary-post-categories,
+body.diary-post-page .diary-post-tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+body.diary-post-page .diary-post-categories span,
+body.diary-post-page .diary-post-tags span,
+body.diary-post-page .diary-post-meta time {
+  display: inline-block;
+  color: var(--theme-blue);
+  font-weight: 600;
+  letter-spacing: .07em;
+}
+
+
+/* =========================================================
+   4. ARTICLE BODY
+   ========================================================= */
+
+body.diary-post-page .diary-post-content {
+  width: 100%;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 2;
+  letter-spacing: .025em;
+  overflow-wrap: break-word;
+}
+
+body.diary-post-page .diary-post-content p {
+  margin: 0 0 1.5em;
+}
+
+body.diary-post-page .diary-post-content a {
+  color: var(--main);
+  text-decoration-color: var(--theme-color);
+  text-underline-offset: 3px;
+}
+
+
+/* =========================================================
+   5. IMAGES / GALLERY
+   ========================================================= */
+
+/* Common image settings */
+body.diary-post-page .diary-post-content img {
+  max-width: 100%;
+  height: auto;
+}
+
+body.diary-post-page .diary-post-content .image-gallery {
+  margin: 2em auto;
+  box-sizing: border-box;
+  border-radius: 3px;
+}
+
+/* Single image gallery */
+body.diary-post-page .diary-post-content .image-gallery:not(.half):not(.third):not(.masonry) {
+  padding: 7px;
+  background: var(--white);
+  border: 1px solid var(--theme-line);
+  box-shadow: 2px 3px 1px var(--shadow);
+}
+
+/* Grid galleries */
+body.diary-post-page .diary-post-content .image-gallery.half,
+body.diary-post-page .diary-post-content .image-gallery.third,
+body.diary-post-page .diary-post-content .image-gallery.masonry {
+  display: grid;
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  gap: 5px;
+}
+
+body.diary-post-page .diary-post-content .image-gallery.half {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+body.diary-post-page .diary-post-content .image-gallery.third {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+body.diary-post-page .diary-post-content .image-gallery.masonry {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, auto);
+  align-items: stretch;
+}
+
+/* Gallery links */
+body.diary-post-page .diary-post-content .image-gallery a {
+  display: block;
+  min-width: 0;
+  line-height: 0;
+}
+
+/* Individual photo cards */
+body.diary-post-page .diary-post-content .image-gallery.half a,
+body.diary-post-page .diary-post-content .image-gallery.third a,
+body.diary-post-page .diary-post-content .image-gallery.masonry a {
+  box-sizing: border-box;
+  padding: 6px;
+  background: var(--white);
+  border: 1px solid var(--theme-line);
+  border-radius: 3px;
+  box-shadow: 2px 3px 1px var(--shadow);
+}
+
+/* Gallery images */
+body.diary-post-page .diary-post-content .image-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1px;
+}
+
+/* Masonry layout */
+body.diary-post-page .diary-post-content .image-gallery.masonry a:first-child {
+  grid-column: 1;
+  grid-row: 1 / 3;
+}
+
+body.diary-post-page .diary-post-content .image-gallery.masonry a:nth-child(2) {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+body.diary-post-page .diary-post-content .image-gallery.masonry a:nth-child(3) {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+/* Do not crop photos */
+body.diary-post-page .diary-post-content .image-gallery.masonry img {
+  object-fit: contain;
+}
+
+/* Fourth and later photos */
+body.diary-post-page .diary-post-content .image-gallery.masonry a:nth-child(n+4) {
+  grid-column: auto;
+  grid-row: auto;
+}
+
+/* Gallery caption */
+body.diary-post-page .diary-post-content .image-gallery .image-gallery-caption {
+  display: block;
+  padding-top: 8px;
+  color: var(--ink);
+  font-size: .9em;
+  line-height: 1.6;
+  text-align: center;
+}
+
+
+/* =========================================================
+   6. BACK TO TOP
+   ========================================================= */
+
+.back-to-top {
+  display: block;
+  width: fit-content;
+  margin: 30px auto 10px;
+  color: var(--main);
+  font-size: 11px;
+  text-decoration: none;
+  letter-spacing: .1em;
+  border: 1px solid var(--theme-line);
+  border-radius: 20px;
+  padding: 8px 13px;
+  font-weight: 600;
+}
+
+/* =========================================================
+   7. FOOTER
+   ========================================================= */
+
+body.diary-post-page .diary-post-footer {
+  display: block;
+  width: 100%;
+  margin: 32px auto 0;
+  padding: 6px 4px 4px;
+  box-sizing: border-box;
+
+  border-top: 1px solid var(--theme-line);
+  color: var(--theme-blue);
+  background: transparent;
+
+  font-size: 13px;
+  letter-spacing: .08em;
+}
+
+body.diary-post-page .diary-post-footer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+body.diary-post-page .diary-post-footer-top span {
+  white-space: nowrap;
+}
+
+body.diary-post-page .diary-post-footer-top span:last-child {
+  color: var(--main);
+  font-weight: 700;
+}
+
+body.diary-post-page .diary-post-footer-bottom {
+  margin-top: 5px;
+  text-align: right;
+  font-size: 14px;
+  letter-spacing: .04em;
+}
+
+
+/* =========================================================
+   8. NOTEBOOK PAGE
+   個別記事：ノートの高さを固定
+   ========================================================= */
+
+body.diary-post-page .page-right {
+  display: grid;
+  min-height: 0;
+  overflow: hidden;
+  padding-top: 65px;
+  padding-bottom: 70px;
+}
+
+body.diary-post-page .page-left {
+  border-right: none;
+  box-shadow: none;
+}
+
+/* =========================================================
+   DIARY記事ページ：ノート内スクロール
+   ========================================================= */
+
+body.diary-post-page .diary-post-page {
+  grid-column: 1 / -1;
+  grid-row: 1 / 4;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 10px;
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: var(--muted) transparent;
+}
+
+
+/* =========================================================
+   10. IMAGE LIGHTBOX
+   ========================================================= */
+
+.image-lightbox {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 50px 70px;
+  box-sizing: border-box;
+  border: none;
+  background: var(--lightbox-backdrop);
+  color: var(--white);
+  overflow: hidden;
+}
+
+.image-lightbox::backdrop {
+  background: var(--lightbox-backdrop);
+}
+
+.image-lightbox[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#lightbox-image {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Close button */
+.lightbox-close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  border: none;
+  background: none;
+  color: var(--white);
+  font-size: 36px;
+  cursor: pointer;
+}
+
+/* Previous / Next buttons */
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 64px;
+  border: none;
+  border-radius: 4px;
+  background: var(--lightbox-control);
+  color: var(--white);
+  font-size: 38px;
+  cursor: pointer;
+}
+
+.lightbox-prev {
+  left: 12px;
+}
+
+.lightbox-next {
+  right: 12px;
+}
+
+/* Image counter */
+.lightbox-counter {
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--white);
+  font-size: 13px;
+}
+
+
+/* =========================================================
+   11. ARTICLE DATES
+   ========================================================= */
+
+.diary-post-dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 16px;
+  font-size: 14px;
+  letter-spacing: .06em;
+}
+
+
+/* =========================================================
+   12. RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+  /* Article title */
+  body.diary-post-page .diary-post-title {
+    font-size: 1.35rem;
+  }
+
+  /* Article body */
+  body.diary-post-page .diary-post-content {
+    font-size: 15px;
+  }
+
+  /* Three-column gallery becomes two columns */
+  body.diary-post-page .diary-post-content .image-gallery.third {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Masonry spacing */
+  body.diary-post-page .diary-post-content .image-gallery.masonry {
+    gap: 5px;
+  }
+
+  /* Previous / Next */
+  body.diary-post-page .diary-post-navigation {
+    gap: 8px;
+  }
+
+  body.diary-post-page .diary-post-navigation a {
+    flex-basis: 50%;
+    padding: 7px 8px;
+    font-size: 11px;
+  }
+
+  /* Lightbox */
+  .image-lightbox {
+    padding: 45px 42px;
+  }
+
+  .lightbox-nav {
+    width: 34px;
+    height: 50px;
+    font-size: 28px;
+  }
+
+  .lightbox-prev {
+    left: 4px;
+  }
+
+  .lightbox-next {
+    right: 4px;
+  }
+
+  .lightbox-close {
+    top: 8px;
+    right: 12px;
+  }
+}

@@ -1,0 +1,25 @@
+
+{% if include.base %}
+  {% assign image_folder = include.base | append: include.folder %}
+{% else %}
+  {% assign base_folder = "/assets/images" %}
+  {% assign notebook = page.collection | default: "posts" %}
+  {% assign image_folder = base_folder | append: "/" | append: notebook | append: include.folder %}
+{% endif %}
+
+{% assign images = include.images | split: "," %}
+{% assign image_count = images.size %}
+
+<figure class="image-gallery {{ include.layout }}" style="width: {{ include.width | default: '100%' }}; --image-count: {{ image_count }};">
+  {% for image in images %}
+    {% assign filename = image | strip %}
+    {% assign image_url = image_folder | append: "/" | append: filename | relative_url %}
+    <a href="{{ image_url }}">
+      <img src="{{ image_url }}" alt="">
+      {% if forloop.last and include.caption %}
+        <span class="image-gallery-caption">{{ include.caption }}</span>
+      {% endif %}
+    </a>
+  {% endfor %}
+</figure>
+

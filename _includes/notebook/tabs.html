@@ -1,0 +1,16 @@
+<!-- NOTEBOOK INDEX TABS -->
+<nav class="index-tabs" aria-label="Notebook index">
+
+  <a href="{{ '/' | relative_url }}" class="index-tab {% if include.active == 'index' %}active{% endif %}">
+    01. HOME</a>
+
+  <a href="{{ '/diary/' | relative_url }}" class="index-tab {% if include.active == 'diary' %}active{% endif %}">
+    02. DIARY</a>
+
+  <a href="{{ '/stanlog/' | relative_url }}" class="index-tab {% if include.active == 'stanlog' %}active{% endif %}">
+    03. STANLOG</a>
+
+  <a href="{{ '/travelog/' | relative_url }}" class="index-tab {% if include.active == 'travelog' %}active{% endif %}">
+    04. TRAVELOG</a>
+
+</nav>

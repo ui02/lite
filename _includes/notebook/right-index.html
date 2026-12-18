@@ -1,0 +1,74 @@
+{% assign tumblr = site.data.tumblr %}
+
+<div class="pc-only">
+    <div class="right-topline">
+        <time class="date-label" id="today-date"></time>
+    </div>
+</div>
+
+<!-- Tumblr -->
+<section class="tumblr-section">
+    <div class="section-heading">
+        <span class="heading-mark">✧</span>
+        <h2>Murmur...</h2>
+        <span class="heading-rule"></span>
+    </div>
+
+    <!-- Tumblr: texts -->
+    <div class="tumblr-posts">
+        {% for post in tumblr.posts limit: 5 %}
+        <article class="tumblr-post">
+            <a class="tumblr-post-date" href="{{ post.url }}" target="_blank" rel="noopener noreferrer">{{ post.date
+                }}</a>
+            <div class="tumblr-post-text">{{ post.text | escape }}</div>
+        </article>
+        {% endfor %}
+    </div>
+
+    <!-- Tumblr: images-->
+    <div class="tumblr-bottom-row">
+        <div class="tumblr-post-images">
+            {% for post in tumblr.posts limit: 5 %}
+            {% if post.image_url %}
+            <a class="tumblr-post-image" href="{{ post.url }}" target="_blank" rel="noopener noreferrer">
+                <img src="{{ post.image_url }}" alt="" loading="lazy">
+            </a>
+            {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Left column -->
+<div class="left-feature-column">
+
+    <!-- memo -->
+    <div class="memo-wrap2">
+        <section class="memo">
+            <div class="memo-content">
+                <h2>MEMO</h2>
+                <ul>
+                    {% for item in site.data.memo %}
+                    <li>・{{ item.text }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </section>
+
+        <div class="pc-only">
+            <!-- <img class="memo-decoration" src="{{ '/assets/images/sozai/memo.png' | relative_url }}" alt=""> -->
+        </div>
+    </div>
+
+</div>
+
+<!-- Today's date -->
+<script>
+    const today = new Intl.DateTimeFormat("en-US", {
+        timeZone: "Asia/Tokyo",
+        weekday: "long",
+        month: "long",
+        day: "2-digit"
+    }).format(new Date());
+    document.getElementById("today-date").textContent = today.toUpperCase();
+</script>

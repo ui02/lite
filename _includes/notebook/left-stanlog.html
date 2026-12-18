@@ -1,0 +1,55 @@
+<section class="page page-left">
+
+    <div class="page-kicker">
+        <span></span>
+        <div class="mobile-only"><span class="page-number"></span></div>
+    </div>
+
+    <div class="pc-only">
+        <div class="random-photo-area">
+        </div>
+    </div>
+
+    <div class="left-bottom">
+
+        <nav class="left-nav left-panel">
+            <div class="left-nav-heading">
+                <div class="left-nav-icon">⋆˙⟡</div>
+                <h2 class="left-nav-title">ARCHIVES</h2>
+                <span class="left-nav-subtitle"></span>
+            </div>
+            <ul>
+                <li><a href="{{ '/stanlog/2026/' | relative_url }}">2026</a></li>
+                <li><a href="{{ '/stanlog/2025/' | relative_url }}">2025</a></li>
+            </ul>
+        </nav>
+        <nav class="left-nav left-panel">
+            <div class="left-nav-heading">
+                <div class="left-nav-icon">⋆˙⟡</div>
+                <h2 class="left-nav-title">TAGS</h2>
+                <span class="left-nav-subtitle"></span>
+            </div>
+            <ul>
+                <li><a href="{{ '/stanlog/shinee/' | relative_url }}">#SHINee</a></li>
+                <li><a href="{{ '/stanlog/txt/' | relative_url }}">#TXT</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <div class="left-footer">
+        <div class="pc-only"><span class="page-number"></span></div>
+        <span></span>
+    </div>
+
+</section>
+
+<!-- Random photo -->
+<script>
+    const randomImages = [
+        "{{ '/assets/images/random/photo01.jpg' | relative_url }}",
+        "{{ '/assets/images/random/photo02.jpg' | relative_url }}",
+        "{{ '/assets/images/random/photo03.jpg' | relative_url }}"
+    ];
+    const randomIndex = Math.floor(Math.random() * randomImages.length);
+    document.getElementById("random-feature-image").src = randomImages[randomIndex];
+</script>
